@@ -37,7 +37,7 @@ std::vector<SphereSample> SampleSphere(double radius, double delta_phi_degrees,
                                        double delta_theta_degrees);
 Vec3 SphericalToCartesian(double radius, double azimuth_degrees, double zenith_degrees);
 ProjectedPoint ProjectPoint(const Vec3& point, double azimuth_degrees, double zenith_degrees);
-bool IsVisible(const SphereSample& sample, const Vec3& camera_position);
+bool IsVisible(const SphereSample& sample, const Vec3& camera_direction);
 double DiffuseIntensity(const SphereSample& sample, const Vec3& light_position,
                         double diffuse_coefficient);
 double SpecularIntensity(const SphereSample& sample, const Vec3& light_position,

@@ -115,10 +115,9 @@ ProjectedPoint ProjectPoint(const Vec3& point, double azimuth_degrees, double ze
     return {dot(point, right), dot(point, up)};
 }
 
-bool IsVisible(const SphereSample& sample, const Vec3& camera_position)
+bool IsVisible(const SphereSample& sample, const Vec3& camera_direction)
 {
-    const Vec3 view = normalized(subtract(camera_position, sample.position));
-    return length(view) > epsilon && dot(normalized(sample.normal), view) > 0.0;
+    return dot(normalized(sample.normal), normalized(camera_direction)) > epsilon;
 }
 
 double DiffuseIntensity(const SphereSample& sample, const Vec3& light_position,

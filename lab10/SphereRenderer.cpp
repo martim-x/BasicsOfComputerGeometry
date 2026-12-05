@@ -50,7 +50,7 @@ void DrawLightSphere(CDC& dc, double Radius, CMatrix& PView, CMatrix& PSourceLig
     std::vector<ScreenSample> visible;
     visible.reserve(samples.size() / 2);
     for (const lab10::SphereSample& sample : samples) {
-        if (!lab10::IsVisible(sample, camera)) {
+        if (!lab10::IsVisible(sample, camera_direction)) {
             continue;
         }
         const lab10::ProjectedPoint projected = lab10::ProjectPoint(sample.position, PView(1), PView(2));

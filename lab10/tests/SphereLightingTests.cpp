@@ -39,6 +39,10 @@ int main()
     const ColorRGB yellow{255, 255, 0};
     assert(lab10::IsVisible(top, camera));
     assert(!lab10::IsVisible(top, light_below));
+    const SphereSample near_silhouette{{1.992389396, 0.0, 0.174311485},
+                                       {0.996194698, 0.0, 0.0871557425}};
+    assert(lab10::IsVisible(near_silhouette, Vec3{0.0, 0.0, 1.0}));
+    assert(!lab10::IsVisible(near_silhouette, Vec3{0.0, 0.0, -1.0}));
     assert(near(lab10::DiffuseIntensity(top, light_above, 0.8), 0.8));
     assert(near(lab10::DiffuseIntensity(top, light_below, 0.8), 0.0));
     assert(near(lab10::DiffuseIntensity(top, top.position, 0.8), 0.0));

@@ -75,8 +75,8 @@ protected:
         dc.SetBkMode(TRANSPARENT);
         CString camera_text;
         CString light_text;
-        camera_text.Format(_T("Камера: r=%.0f, φ=%.0f°, θ=%.0f°"), m_camera(0), m_camera(1), m_camera(2));
-        light_text.Format(_T("Свет: r=%.0f, φ=%.0f°, θ=%.0f°   RGB=(%u,%u,%u)"),
+        camera_text.Format(_T("Камера: r=%.12g, φ=%.12g°, θ=%.12g°"), m_camera(0), m_camera(1), m_camera(2));
+        light_text.Format(_T("Свет: r=%.12g, φ=%.12g°, θ=%.12g°   RGB=(%u,%u,%u)"),
                           m_light(0), m_light(1), m_light(2),
                           static_cast<unsigned>(GetRValue(m_light_color)),
                           static_cast<unsigned>(GetGValue(m_light_color)),
