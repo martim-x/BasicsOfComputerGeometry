@@ -21,6 +21,9 @@ int main()
     assert(!lab9::IsVisible(faces[0], Vec3{0.0, 0.0, 10.0}));
     assert(lab9::IsVisible(faces[0], Vec3{0.0, 0.0, -10.0}));
     assert(!lab9::IsVisible(faces[1], Vec3{0.0, 0.0, -10.0}));
+    const Vec3 shallow_view = lab9::SphericalToCartesian(1.0, 0.0, 85.0);
+    assert(lab9::IsVisible(faces[1], shallow_view));
+    assert(!lab9::IsVisible(faces[0], shallow_view));
 
     Face upward{};
     upward.normal = {0.0, 0.0, 1.0};

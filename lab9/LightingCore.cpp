@@ -111,12 +111,9 @@ ProjectedPoint ProjectPoint(const Vec3& point, double azimuth_degrees, double ze
     return {dot(point, right), dot(point, up)};
 }
 
-bool IsVisible(const Face& face, const Vec3& camera_position)
+bool IsVisible(const Face& face, const Vec3& camera_direction)
 {
-    if (length(face.normal) <= epsilon) {
-        return false;
-    }
-    return dot(face.normal, subtract(camera_position, face.center)) > 0.0;
+    return dot(face.normal, normalized(camera_direction)) > epsilon;
 }
 
 double DiffuseIntensity(const Face& face, const Vec3& light_position, double diffuse_coefficient)

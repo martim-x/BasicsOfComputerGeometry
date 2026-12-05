@@ -34,7 +34,7 @@ struct Face {
 std::vector<Face> CreateTruncatedPyramid();
 Vec3 SphericalToCartesian(double radius, double azimuth_degrees, double zenith_degrees);
 ProjectedPoint ProjectPoint(const Vec3& point, double azimuth_degrees, double zenith_degrees);
-bool IsVisible(const Face& face, const Vec3& camera_position);
+bool IsVisible(const Face& face, const Vec3& camera_direction);
 double DiffuseIntensity(const Face& face, const Vec3& light_position, double diffuse_coefficient);
 ColorRGB Shade(const Face& face, const Vec3& light_position, ColorRGB source_color,
                double diffuse_coefficient);

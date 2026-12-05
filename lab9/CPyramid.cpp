@@ -11,29 +11,27 @@ CPyramid::CPyramid() : faces_(lab9::CreateTruncatedPyramid())
 void CPyramid::ColorDraw(CDC& dc, CMatrix& PView, CMatrix& PLight,
                          CRect& RW, COLORREF Color) const
 {
-    const lab9::Vec3 camera = lab9::SphericalToCartesian(PView(0), PView(1), PView(2));
+    const lab9::Vec3 camera_direction = lab9::SphericalToCartesian(1.0, PView(1), PView(2));
     const lab9::Vec3 light = lab9::SphericalToCartesian(PLight(0), PLight(1), PLight(2));
     const lab9::ColorRGB source{GetRValue(Color), GetGValue(Color), GetBValue(Color)};
     std::vector<const lab9::Face*> visible;
     for (const lab9::Face& face : faces_) {
-        if (lab9::IsVisible(face, camera)) {
+        if (lab9::IsVisible(face, camera_direction)) {
             visible.push_back(&face);
         }
     }
-    const double camera_length = std::sqrt(camera.x * camera.x + camera.y * camera.y + camera.z * camera.z);
-    if (camera_length <= 1e-12 || visible.empty()) {
+    if (visible.empty()) {
         return;
     }
-    const lab9::Vec3 camera_direction{camera.x / camera_length, camera.y / camera_length, camera.z / camera_length};
     std::stable_sort(visible.begin(), visible.end(), [&camera_direction](const lab9::Face* a, const lab9::Face* b) {
         const double da = a->center.x * camera_direction.x + a->center.y * camera_direction.y + a->center.z * camera_direction.z;
         const double db = b->center.x * camera_direction.x + b->center.y * camera_direction.y + b->center.z * camera_direction.z;
         return da < db;
     });
 
-    double min_x = std::numeric_limits<double>::max();
+    double min_x = (std::numeric_limits<double>::max)();
     double max_x = std::numeric_limits<double>::lowest();
-    double min_y = std::numeric_limits<double>::max();
+    double min_y = (std::numeric_limits<double>::max)();
     double max_y = std::numeric_limits<double>::lowest();
     for (const lab9::Face& face : faces_) {
         for (std::size_t i = 0; i < face.vertex_count; ++i) {
