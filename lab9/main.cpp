@@ -7,25 +7,25 @@
 
 namespace {
 
-constexpr UINT ID_DRAW_PYRAMID = 42001;
-constexpr UINT ID_CAMERA_FROM_FILE = 42002;
-constexpr UINT ID_CAMERA_DEFAULT = 42003;
-constexpr UINT ID_LIGHT_FROM_FILE = 42004;
-constexpr UINT ID_LIGHT_DEFAULT = 42005;
-constexpr UINT ID_COLOR_PICKER = 42006;
+    constexpr UINT ID_DRAW_PYRAMID = 42001;
+    constexpr UINT ID_CAMERA_FROM_FILE = 42002;
+    constexpr UINT ID_CAMERA_DEFAULT = 42003;
+    constexpr UINT ID_LIGHT_FROM_FILE = 42004;
+    constexpr UINT ID_LIGHT_DEFAULT = 42005;
+    constexpr UINT ID_COLOR_PICKER = 42006;
 
-bool read_angles(const char* path, double& azimuth, double& zenith)
-{
-    std::ifstream input(path);
-    if (!(input >> azimuth >> zenith) || !std::isfinite(azimuth) ||
-        !std::isfinite(zenith) || zenith < 0.0 || zenith > 180.0 || !(input >> std::ws).eof()) {
-        return false;
+    bool read_angles(const char* path, double& azimuth, double& zenith)
+    {
+        std::ifstream input(path);
+        if (!(input >> azimuth >> zenith) || !std::isfinite(azimuth) ||
+            !std::isfinite(zenith) || zenith < 0.0 || zenith > 180.0 || !(input >> std::ws).eof()) {
+            return false;
+        }
+        azimuth = std::fmod(azimuth, 360.0);
+        if (azimuth < 0.0) azimuth += 360.0;
+        if (azimuth >= 360.0 || azimuth == 0.0) azimuth = 0.0;
+        return true;
     }
-    azimuth = std::fmod(azimuth, 360.0);
-    if (azimuth < 0.0) azimuth += 360.0;
-    if (azimuth >= 360.0 || azimuth == 0.0) azimuth = 0.0;
-    return true;
-}
 
 }
 
@@ -71,10 +71,10 @@ protected:
         CString light_text;
         camera_text.Format(_T("Камера: r=%.12g, φ=%.12g°, θ=%.12g°"), m_camera(0), m_camera(1), m_camera(2));
         light_text.Format(_T("Свет: r=%.12g, φ=%.12g°, θ=%.12g°   RGB=(%u,%u,%u)"),
-                          m_light(0), m_light(1), m_light(2),
-                          static_cast<unsigned>(GetRValue(m_light_color)),
-                          static_cast<unsigned>(GetGValue(m_light_color)),
-                          static_cast<unsigned>(GetBValue(m_light_color)));
+            m_light(0), m_light(1), m_light(2),
+            static_cast<unsigned>(GetRValue(m_light_color)),
+            static_cast<unsigned>(GetGValue(m_light_color)),
+            static_cast<unsigned>(GetBValue(m_light_color)));
         dc.TextOut(8, 8, camera_text);
         dc.TextOut(8, 28, light_text);
     }
