@@ -22,6 +22,13 @@ struct ProjectedPoint {
     double y;
 };
 
+struct ProjectionAxes {
+    Vec3 right, up;
+    ProjectedPoint project(const Vec3& point) const;
+};
+
+ProjectionAxes MakeProjection(double azimuth_degrees, double zenith_degrees);
+
 struct ColorRGB {
     std::uint8_t r;
     std::uint8_t g;

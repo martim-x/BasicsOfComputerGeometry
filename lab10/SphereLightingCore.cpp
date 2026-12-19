@@ -79,17 +79,21 @@ std::vector<SphereSample> SampleSphere(double radius, double delta_phi_degrees,
 
     std::vector<SphereSample> samples;
     samples.reserve(phi_intervals * (theta_intervals - 1) + 2);
+    // Все параллели используют один и тот же набор долгот.
+    std::vector<ProjectedPoint> meridians(phi_intervals);
+    for (std::size_t i = 0; i < phi_intervals; ++i) {
+        const double phi = (360.0 * static_cast<double>(i) / static_cast<double>(phi_intervals)) * pi / 180.0;
+        meridians[i] = {std::cos(phi), std::sin(phi)};
+    }
     for (std::size_t ti = 0; ti <= theta_intervals; ++ti) {
         const double theta = (180.0 * static_cast<double>(ti) /
                               static_cast<double>(theta_intervals)) * pi / 180.0;
         // На полюсе все меридианы сходятся в одной точке.
         const std::size_t phi_count = (ti == 0 || ti == theta_intervals) ? 1 : phi_intervals;
+        const double rho = radius * std::sin(theta);
+        const double z = radius * std::cos(theta);
         for (std::size_t fi = 0; fi < phi_count; ++fi) {
-            const double phi = (360.0 * static_cast<double>(fi) /
-                                static_cast<double>(phi_intervals)) * pi / 180.0;
-            const Vec3 position{radius * std::sin(theta) * std::cos(phi),
-                                radius * std::sin(theta) * std::sin(phi),
-                                radius * std::cos(theta)};
+            const Vec3 position{rho * meridians[fi].x, rho * meridians[fi].y, z};
             samples.push_back({position, normalized(position)});
         }
     }
@@ -105,7 +109,7 @@ Vec3 SphericalToCartesian(double radius, double azimuth_degrees, double zenith_d
             radius * std::cos(zenith)};
 }
 
-ProjectedPoint ProjectPoint(const Vec3& point, double azimuth_degrees, double zenith_degrees)
+ProjectionAxes MakeProjection(double azimuth_degrees, double zenith_degrees)
 {
     const double azimuth = azimuth_degrees * pi / 180.0;
     const double zenith = zenith_degrees * pi / 180.0;
@@ -113,7 +117,17 @@ ProjectedPoint ProjectPoint(const Vec3& point, double azimuth_degrees, double ze
     const Vec3 up{-std::cos(zenith) * std::cos(azimuth),
                   -std::cos(zenith) * std::sin(azimuth),
                   std::sin(zenith)};
+    return {right, up};
+}
+
+ProjectedPoint ProjectionAxes::project(const Vec3& point) const
+{
     return {dot(point, right), dot(point, up)};
+}
+
+ProjectedPoint ProjectPoint(const Vec3& point, double azimuth_degrees, double zenith_degrees)
+{
+    return MakeProjection(azimuth_degrees, zenith_degrees).project(point);
 }
 
 bool IsVisible(const SphereSample& sample, const Vec3& camera_direction)

@@ -62,13 +62,19 @@ protected:
         return 0;
     }
 
+    afx_msg BOOL OnEraseBkgnd(CDC*)
+    {
+        // OnPaint выводит фон вместе с шаром, промежуточный белый кадр не нужен.
+        return TRUE;
+    }
+
     afx_msg void OnPaint()
     {
         CPaintDC dc(this);
         CRect client;
         GetClientRect(&client);
-        dc.FillSolidRect(client, RGB(255, 255, 255));
         if (m_mode < 0) {
+            dc.FillSolidRect(client, RGB(255, 255, 255));
             return;
         }
         DrawLightSphere(dc, sphere_radius, m_camera, m_light, client, m_light_color, m_mode);
@@ -167,6 +173,7 @@ private:
 
 BEGIN_MESSAGE_MAP(CMainWin, CFrameWnd)
     ON_WM_CREATE()
+    ON_WM_ERASEBKGND()
     ON_WM_PAINT()
     ON_WM_SIZE()
     ON_COMMAND(ID_SPHERE_DIFFUSE, &CMainWin::OnDiffuse)

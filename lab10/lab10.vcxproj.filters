@@ -8,11 +8,13 @@
   <ItemGroup>
     <ClCompile Include="main.cpp"><Filter>Source Files</Filter></ClCompile>
     <ClCompile Include="SphereRenderer.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="SphereFrame.cpp"><Filter>Source Files</Filter></ClCompile>
     <ClCompile Include="SphereLightingCore.cpp"><Filter>Source Files</Filter></ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CMatrix.h"><Filter>Header Files</Filter></ClInclude>
     <ClInclude Include="SphereRenderer.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="SphereFrame.h"><Filter>Header Files</Filter></ClInclude>
     <ClInclude Include="SphereLightingCore.h"><Filter>Header Files</Filter></ClInclude>
   </ItemGroup>
 </Project>

@@ -50,11 +50,13 @@
   <ItemGroup>
     <ClCompile Include="main.cpp" />
     <ClCompile Include="SphereRenderer.cpp" />
+    <ClCompile Include="SphereFrame.cpp" />
     <ClCompile Include="SphereLightingCore.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CMatrix.h" />
     <ClInclude Include="SphereRenderer.h" />
+    <ClInclude Include="SphereFrame.h" />
     <ClInclude Include="SphereLightingCore.h" />
   </ItemGroup>
   <ItemGroup>
