@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="470" viewBox="0 0 880 470" font-family="Arial,sans-serif" font-size="19" fill="#183554">
+<title>Положение камеры относительно шара: r = 15, азимут 30°, зенитный угол 60°</title>
+<defs>
+ <radialGradient id="ball" cx="32%" cy="26%" r="80%"><stop stop-color="#fff"/><stop offset="1" stop-color="#b5d5ef"/></radialGradient>
+ <marker id="a" orient="auto" markerWidth="7" markerHeight="7" refX="6" refY="3.5"><path d="M0 0L7 3.5 0 7Z" fill="#647c92"/></marker>
+</defs>
+<rect width="880" height="470" rx="14" fill="#ffffff"/>
+<ellipse cx="300" cy="298" rx="335" ry="142" fill="#e8f1f8" transform="translate(45 0) scale(.85 1)"/>
+<g stroke="#647c92" stroke-width="1.7" marker-end="url(#a)"><path d="M300 298V29"/><path d="M300 298L560 407"/><path d="M300 298L468 198"/></g>
+<text x="265" y="34">+Z</text><text x="578" y="422">+X</text><text x="458" y="184">+Y</text>
+<circle cx="300" cy="298" r="67" fill="url(#ball)" stroke="#457198" stroke-width="2"/>
+<g fill="none" stroke="#457198" stroke-width="1.4"><path d="M233 298A67 29 0 0 0 367 298"/><path d="M233 298A67 29 0 0 1 367 298" stroke-dasharray="5 5"/><ellipse cx="300" cy="298" rx="27" ry="67"/></g>
+<path d="M300 231V298L361 324 M300 298L357 264" fill="none" stroke="#647c92" stroke-dasharray="4 4"/>
+<path d="M300 298L610 325V168" stroke="#167963" stroke-width="2.4" fill="none" stroke-dasharray="8 6"/>
+<path d="M300 298L610 168" stroke="#183554" stroke-width="3"/>
+<path d="M300 158 C354 167 399 200 414 250" stroke="#b64614" stroke-width="3.5" fill="none"/>
+<path d="M463 366 Q495 345 509 316" stroke="#08755f" stroke-width="3.5" fill="none"/>
+<path d="M414 250L403 238L416 234Z" fill="#b64614"/>
+<path d="M509 316L508 333L496 326Z" fill="#08755f"/>
+<g font-weight="bold"><text x="368" y="164" fill="#b64614">θ = 60°</text><text x="514" y="364" fill="#08755f">φ = 30°</text><text x="514" y="195" transform="rotate(-23 514 195)">r = 15</text></g>
+<circle cx="300" cy="298" r="4"/><text x="277" y="290">O</text>
+<circle cx="610" cy="325" r="5" fill="#08755f"/><text x="628" y="325" fill="#08755f">Проекция камеры</text><text x="628" y="349" fill="#08755f">на плоскость XY</text>
+<g transform="translate(610 168) rotate(-23)"><path d="M0 0L16 -11V11Z"/><rect x="16" y="-15" width="40" height="30" rx="4"/><circle cx="36" cy="0" r="7" fill="white"/></g>
+<text x="685" y="164" font-weight="bold">Камера</text>
+<g font-size="19"><text x="45" y="78" fill="#b64614">θ – зенитный угол</text><text x="550" y="78" fill="#08755f">φ – азимут</text></g>
+</svg>

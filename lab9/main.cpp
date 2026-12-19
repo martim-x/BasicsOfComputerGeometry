@@ -87,6 +87,7 @@ protected:
         }
     }
 
+    // До выбора пирамиды окно пустое. Саму фигуру рисует OnPaint.
     afx_msg void OnDrawPyramid()
     {
         m_draw_pyramid = true;

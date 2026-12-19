@@ -14,6 +14,7 @@ void CPyramid::ColorDraw(CDC& dc, CMatrix& PView, CMatrix& PLight,
     const lab9::Vec3 camera_direction = lab9::SphericalToCartesian(1.0, PView(1), PView(2));
     const lab9::Vec3 light = lab9::SphericalToCartesian(PLight(0), PLight(1), PLight(2));
     const lab9::ColorRGB source{ GetRValue(Color), GetGValue(Color), GetBValue(Color) };
+    // Сначала отбираем грани, обращённые к наблюдателю.
     std::vector<const lab9::Face*> visible;
     for (const lab9::Face& face : faces_) {
         if (lab9::IsVisible(face, camera_direction)) {
@@ -23,6 +24,7 @@ void CPyramid::ColorDraw(CDC& dc, CMatrix& PView, CMatrix& PLight,
     if (visible.empty()) {
         return;
     }
+    // Рисуем от дальних к ближним, как в алгоритме художника.
     std::stable_sort(visible.begin(), visible.end(), [&camera_direction](const lab9::Face* a, const lab9::Face* b) {
         const double da = a->center.x * camera_direction.x + a->center.y * camera_direction.y + a->center.z * camera_direction.z;
         const double db = b->center.x * camera_direction.x + b->center.y * camera_direction.y + b->center.z * camera_direction.z;
@@ -33,6 +35,7 @@ void CPyramid::ColorDraw(CDC& dc, CMatrix& PView, CMatrix& PLight,
     double max_x = std::numeric_limits<double>::lowest();
     double min_y = (std::numeric_limits<double>::max)();
     double max_y = std::numeric_limits<double>::lowest();
+    // Масштаб подбираем по всей фигуре, даже если часть граней скрыта.
     for (const lab9::Face& face : faces_) {
         for (std::size_t i = 0; i < face.vertex_count; ++i) {
             const lab9::ProjectedPoint p = lab9::ProjectPoint(face.vertices[i], PView(1), PView(2));
@@ -68,6 +71,7 @@ void CPyramid::ColorDraw(CDC& dc, CMatrix& PView, CMatrix& PLight,
             const int py = static_cast<int>(std::lround(pixel_center_y - (p.y - center_y) * scale));
             points.emplace_back(px, py);
         }
+        // Один цвет по закону Ламберта заливает всю грань.
         const lab9::ColorRGB shade = lab9::Shade(*face, light, source, 0.8);
         CPen pen(PS_SOLID, 2, RGB(20, 20, 20));
         CBrush brush(RGB(shade.r, shade.g, shade.b));

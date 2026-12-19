@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="598" viewBox="0 0 760 598" font-family="Arial,sans-serif" font-size="18" fill="#183b59">
+<title>Как найти одну и ту же точку P на трёх видах шара</title>
+<defs>
+ <g id="view"><circle r="100" stroke="#183b59" stroke-width="3" fill="none"/><path d="M-111 0H111 M0 -111V111" stroke="#8396a8" stroke-dasharray="12 4 2 4"/><circle r="3"/><text x="8" y="20">O</text></g>
+ <marker id="tip" orient="auto" markerWidth="7" markerHeight="7" refX="6" refY="3.5"><path d="M0 0L7 3.5 0 7Z" fill="#b34b16"/></marker>
+</defs>
+<rect width="760" height="632" fill="white"/>
+<g text-anchor="middle" font-size="20" font-weight="bold"><text x="240" y="37">V · Спереди · XZ</text><text x="520" y="37">W · Слева · YZ</text><text x="259" y="334" font-size="18">H · Сверху · XY</text></g>
+<g fill="none" stroke="#9aacba" stroke-width="1.3"><path d="M240 80H520 M240 280H520 M140 180V470 M340 180V470 M240 370H420V180 M240 570H620V180"/><path stroke="#354e63" stroke-width="1.7" d="M399 349L639 589"/><path d="M520 470H560M540 470A20 20 0 0 1 534.14 484.14"/></g>
+<use href="#view" x="240" y="180"/><use href="#view" x="520" y="180"/><use href="#view" x="240" y="470"/>
+<path d="M177.904 518.515V118.434H568.515" fill="none" stroke="#14766e" stroke-width="1.9"/>
+<g fill="none" stroke="#b34b16" stroke-width="2"><path d="M177.904 518.515H568.515V118.434"/><path d="M365 518.515H405" marker-end="url(#tip)"/><path d="M568.515 413V365" marker-end="url(#tip)"/></g>
+<g fill="#b34b16"><circle cx="177.904" cy="518.515" r="5"/><circle cx="177.904" cy="118.434" r="5"/><circle cx="568.515" cy="118.434" r="5"/><circle cx="568.515" cy="518.515" r="4"/></g>
+<g font-weight="bold"><text x="188" y="141">P</text><text x="546" y="140">P</text><text x="188" y="511">P</text></g>
+<g font-size="16"><text x="357" y="109" fill="#14766e">Высота</text><text x="168" y="345" transform="rotate(-90 168 345)" fill="#14766e">Ширина</text><text x="386" y="541" fill="#b34b16">Глубина</text><text x="542" y="486" font-size="13">45°</text></g>
+</svg>

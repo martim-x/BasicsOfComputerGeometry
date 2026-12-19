@@ -82,6 +82,7 @@ std::vector<SphereSample> SampleSphere(double radius, double delta_phi_degrees,
     for (std::size_t ti = 0; ti <= theta_intervals; ++ti) {
         const double theta = (180.0 * static_cast<double>(ti) /
                               static_cast<double>(theta_intervals)) * pi / 180.0;
+        // На полюсе все меридианы сходятся в одной точке.
         const std::size_t phi_count = (ti == 0 || ti == theta_intervals) ? 1 : phi_intervals;
         for (std::size_t fi = 0; fi < phi_count; ++fi) {
             const double phi = (360.0 * static_cast<double>(fi) /
@@ -117,6 +118,7 @@ ProjectedPoint ProjectPoint(const Vec3& point, double azimuth_degrees, double ze
 
 bool IsVisible(const SphereSample& sample, const Vec3& camera_direction)
 {
+    // При параллельной проекции направление обзора общее для всей сферы.
     return dot(normalized(sample.normal), normalized(camera_direction)) > epsilon;
 }
 
@@ -128,6 +130,7 @@ double DiffuseIntensity(const SphereSample& sample, const Vec3& light_position,
     if (length(normal) <= epsilon || length(light_direction) <= epsilon) {
         return 0.0;
     }
+    // Для матовой поверхности важен угол падения, а не положение глаза.
     return clamp_coefficient(diffuse_coefficient) *
            std::clamp(dot(normal, light_direction), 0.0, 1.0);
 }
@@ -138,16 +141,20 @@ double SpecularIntensity(const SphereSample& sample, const Vec3& light_position,
 {
     const Vec3 normal = normalized(sample.normal);
     const Vec3 light_direction = normalized(subtract(light_position, sample.position));
+    // L и V идут из точки поверхности к источнику и к глазу соответственно.
     const Vec3 view_direction = normalized(subtract(camera_position, sample.position));
     if (length(normal) <= epsilon || length(light_direction) <= epsilon ||
         length(view_direction) <= epsilon || !std::isfinite(shininess) || shininess <= 0.0) {
         return 0.0;
     }
+    // Если источник за касательной плоскостью, прямого блика нет.
     const double normal_light = dot(normal, light_direction);
     if (normal_light <= 0.0) {
         return 0.0;
     }
+    // R = 2(N·L)N - L: сохраняем составляющую вдоль нормали и меняем знак боковой.
     const Vec3 reflected = subtract(scale(normal, 2.0 * normal_light), light_direction);
+    // Чем ближе V к R, тем ярче блик. Большая степень сужает его.
     const double cosine = std::clamp(dot(normalized(reflected), view_direction), 0.0, 1.0);
     return clamp_coefficient(specular_coefficient) * std::pow(cosine, shininess);
 }
@@ -156,6 +163,7 @@ ColorRGB Shade(const SphereSample& sample, const Vec3& camera_position,
                const Vec3& light_position, ColorRGB source_color, LightingModel model,
                double diffuse_coefficient, double specular_coefficient, double shininess)
 {
+    // Сравниваем модели по отдельности, а не складываем их вклад.
     const double intensity = model == LightingModel::Diffuse
         ? DiffuseIntensity(sample, light_position, diffuse_coefficient)
         : SpecularIntensity(sample, light_position, camera_position,

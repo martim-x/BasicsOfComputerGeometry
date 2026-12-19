@@ -57,6 +57,7 @@ namespace lab9 {
                 center = add(center, vertices[i]);
             }
             center = scale(center, 1.0 / static_cast<double>(count));
+            // Два ребра задают перпендикуляр. Разворачиваем его, если он смотрит внутрь.
             Vec3 normal = cross(subtract(vertices[1], vertices[0]), subtract(vertices[2], vertices[0]));
             if (dot(normal, subtract(center, object_center)) < 0.0) {
                 normal = scale(normal, -1.0);
@@ -113,12 +114,14 @@ namespace lab9 {
 
     bool IsVisible(const Face& face, const Vec3& camera_direction)
     {
+        // Знак показывает, обращена ли грань к камере, а не к свету.
         return dot(face.normal, normalized(camera_direction)) > epsilon;
     }
 
     double DiffuseIntensity(const Face& face, const Vec3& light_position, double diffuse_coefficient)
     {
         const Vec3 normal = normalized(face.normal);
+        // Из центра грани направляем единичный вектор к источнику.
         const Vec3 light_direction = normalized(subtract(light_position, face.center));
         if (length(normal) <= epsilon || length(light_direction) <= epsilon ||
             !std::isfinite(diffuse_coefficient)) {

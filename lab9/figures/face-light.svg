@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 347" font-family="Arial, sans-serif"><title>Видимость по D, освещение по L</title><rect width="840" height="347" rx="12" fill="#ffffff"/>
+<polyline points="130.00,260.00 350.00,175.00 720.00,240.00 500.00,325.00 130.00,260.00" fill="#e1ecf5" stroke="#678099" stroke-width="2"/>
+<path d="M420.00 250.00 L420.00 30.00" stroke="#007869" stroke-width="3"/>
+<polyline points="424.67,41.05 415.33,41.05 420.00,30.00" fill="#007869" stroke="#007869" stroke-width="2"/>
+<text x="502" y="39" font-size="19" fill="#007869" text-anchor="middle">N – нормаль</text>
+<path d="M420.00 250.00 L188.00 76.00" stroke="#b45309" stroke-width="3"/>
+<polyline points="199.65,78.89 194.04,86.37 188.00,76.00" fill="#b45309" stroke="#b45309" stroke-width="2"/>
+<text x="154" y="65" font-size="22" fill="#b45309" text-anchor="middle">S – источник</text>
+<text x="213" y="163" font-size="19" fill="#b45309" text-anchor="middle">L – к свету</text>
+<path d="M420.00 250.00 L680.00 95.00" stroke="#1659ba" stroke-width="3"/>
+<polyline points="672.90,104.67 668.11,96.65 680.00,95.00" fill="#1659ba" stroke="#1659ba" stroke-width="2"/>
+<text x="706" y="80" font-size="22" fill="#1659ba" text-anchor="middle">D – к камере</text>
+<polyline points="420.00,180.00 417.84,180.03 415.69,180.13 413.53,180.30 411.39,180.53 409.25,180.83 407.12,181.19 405.01,181.62 402.91,182.12 400.82,182.68 398.76,183.30 396.71,183.99 394.69,184.74 392.69,185.55 390.71,186.42 388.77,187.35 386.85,188.35 384.96,189.40 383.11,190.51 381.30,191.67 379.52,192.89 377.78,194.17 376.07,195.50 374.41,196.88 372.80,198.31 371.23,199.79 369.70,201.32 368.23,202.89 366.80,204.51 365.42,206.17 364.10,207.87" fill="none" stroke="#b45309" stroke-width="2"/>
+<text x="393" y="156" font-size="22" fill="#b45309" text-anchor="middle">α</text>
+<circle cx="420" cy="250" r="4" fill="#007869" stroke="none" stroke-width="2"/>
+<text x="416" y="275" font-size="17" fill="#183554" text-anchor="middle">F</text>
+
+</svg>

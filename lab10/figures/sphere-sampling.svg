@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 320" font-family="Arial, sans-serif"><title>От радиуса к координатам</title><rect width="840" height="320" rx="12" fill="#ffffff"/>
+<circle cx="222" cy="153" r="119" fill="#e5f1fc" stroke="#1659ba" stroke-width="2"/>
+<ellipse cx="222" cy="153" rx="119" ry="34" fill="none" stroke="#678099" stroke-dasharray="6 4"/>
+<ellipse cx="222" cy="153" rx="47" ry="119" fill="none" stroke="#678099"/>
+<path d="M222 153L371 232" stroke="#678099" stroke-width="3"/>
+<path d="M371 232L356 231L361 221Z" fill="#678099"/>
+<path d="M222.00 165.00 L222.00 12.00" stroke="#678099" stroke-width="3"/>
+<polyline points="226.67,23.05 217.33,23.05 222.00,12.00" fill="#678099" stroke="#678099" stroke-width="2"/>
+<text x="386" y="244" font-size="19" fill="#183554" text-anchor="middle">X</text>
+<text x="209" y="17" font-size="19" fill="#183554" text-anchor="middle">Z</text>
+<path d="M222 153L388 111" stroke="#678099" stroke-width="3"/>
+<path d="M388 111L376 120L373 109Z" fill="#678099"/>
+<text x="402" y="114" font-size="19" fill="#183554" text-anchor="middle">Y</text>
+<path d="M222.00 153.00 L305.00 87.00" stroke="#007869" stroke-width="3"/>
+<polyline points="299.26,97.54 293.44,90.22 305.00,87.00" fill="#007869" stroke="#007869" stroke-width="2"/>
+<path d="M305.00 87.00 L305.00 169.00" stroke="#b45309" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M222.00 153.00 L305.00 169.00" stroke="#b45309" stroke-width="2"/>
+<text x="335" y="70" font-size="19" fill="#007869" text-anchor="middle">P</text>
+<text x="206" y="147" font-size="19" fill="#183554" text-anchor="middle">O</text>
+<text x="317" y="197" font-size="19" fill="#b45309" text-anchor="middle">Pₕ</text>
+<polyline points="256.67,125.91 255.84,124.87 254.97,123.86 254.07,122.88 253.15,121.92 252.19,121.00 251.21,120.10 250.20,119.23 249.17,118.39 248.11,117.58 247.03,116.81 245.92,116.07 244.79,115.36 243.64,114.69 242.48,114.05 241.29,113.45 240.08,112.89 238.86,112.36 237.62,111.87 236.37,111.41 235.11,111.00 233.83,110.62 232.55,110.28 231.25,109.98 229.94,109.72 228.63,109.50 227.31,109.32 225.99,109.18 224.66,109.08 223.33,109.02 222.00,109.00" fill="none" stroke="#007869" stroke-width="2"/>
+<text x="249" y="104" font-size="19" fill="#007869" text-anchor="middle">θ</text>
+<text x="220" y="302" font-size="18" fill="#183554" text-anchor="middle">Проекция на плоскость XY</text>
+<polyline points="493.00,238.00 743.00,238.00 743.00,60.00 493.00,238.00" fill="none" stroke="#1659ba" stroke-width="2"/>
+<text x="477" y="245" font-size="19" fill="#183554" text-anchor="middle">O</text>
+<text x="755" y="53" font-size="19" fill="#183554" text-anchor="middle">P</text>
+<text x="764" y="248" font-size="19" fill="#183554" text-anchor="middle">Pₕ</text>
+<text x="589" y="135" font-size="19" fill="#007869" text-anchor="middle">R = 2</text>
+<text x="779" y="153" font-size="19" fill="#b45309" text-anchor="middle">z</text>
+<text x="615" y="263" font-size="19" fill="#183554" text-anchor="middle">ρ = R sin θ</text>
+<polyline points="556.00,238.00 555.99,236.72 555.95,235.44 555.88,234.15 555.79,232.87 555.67,231.60 555.53,230.32 555.36,229.05 555.17,227.78 554.95,226.52 554.70,225.26 554.43,224.01 554.13,222.76 553.81,221.52 553.46,220.28 553.08,219.06 552.69,217.84 552.26,216.63 551.82,215.42 551.34,214.23 550.85,213.05 550.33,211.87 549.78,210.71 549.22,209.56 548.63,208.42 548.01,207.30 547.38,206.18 546.72,205.08 546.03,204.00 545.33,202.92 544.61,201.86" fill="none" stroke="#007869" stroke-width="2"/>
+<text x="582" y="220" font-size="16" fill="#007869" text-anchor="middle">90° − θ</text>
+<text x="621" y="302" font-size="19" fill="#183554" text-anchor="middle">Сечение через ось Z и P</text></svg>

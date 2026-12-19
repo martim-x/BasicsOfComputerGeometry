@@ -35,6 +35,7 @@ void CPlot2D::Draw(CDC& dc, const CRect& window_rect, const std::vector<PlotSeri
 
     Bounds bounds{std::numeric_limits<double>::infinity(), -std::numeric_limits<double>::infinity(),
                   std::numeric_limits<double>::infinity(), -std::numeric_limits<double>::infinity()};
+    // Ищем общие границы, чтобы точки и кривая попали в одну систему координат.
     bool has_points = false;
     for (const PlotSeries& item : series) {
         for (const lab11::Point& point : item.points) {
@@ -123,6 +124,7 @@ void CPlot2D::Draw(CDC& dc, const CRect& window_rect, const std::vector<PlotSeri
                 started = false;
                 continue;
             }
+            // Из координат графика переходим к пикселям окна, где Y растёт вниз.
             const CPoint location = to_window(point, bounds, plot);
             if (item.connect_points) {
                 if (!started) {

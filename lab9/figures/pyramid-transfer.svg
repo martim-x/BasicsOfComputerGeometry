@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="820" viewBox="0 0 1180 820" font-family="Arial, sans-serif" font-size="20" fill="#142f49">
+<title>Усечённая пирамида. Четыре вида в проекционной связи</title>
+<desc>Вид сверху под главным. Вид слева справа от главного, вид справа слева. От C₁ глубина переносится по горизонтали до прямой 45°, затем по вертикали к виду слева.</desc>
+<defs>
+  <marker id="tip" orient="auto" markerWidth="8" markerHeight="8" refX="7" refY="4"><path d="M0 0L8 4 0 8Z" fill="#b34b16"/></marker>
+  <circle id="p" r="4.3"/>
+  <style>
+    .object{stroke:#183b59;stroke-width:3.6;fill:none;stroke-linejoin:round}
+    .link{stroke:#8496a7;stroke-width:1.35;fill:none}
+    .route{stroke:#b34b16;stroke-width:2;fill:none}
+    .label{paint-order:stroke;stroke:white;stroke-width:6;stroke-linejoin:round}
+    .heading{font-size:22px;font-weight:bold;text-anchor:middle}
+    .small{font-size:17px;fill:#536a7c}
+  </style>
+</defs>
+<rect width="1180" height="820" fill="white"/>
+<g class="heading">
+  <text x="170" y="42">Справа · YZ</text><text x="510" y="42">V · Спереди · XZ</text><text x="970" y="42">W · Слева · YZ</text>
+  <text x="170" y="447">Общий вид · 3D</text><text x="469" y="447" font-size="18" class="label">H · Сверху · XY</text>
+</g>
+<!-- Общие высоты z, затем общие абсциссы x и перенос глубины y. -->
+<g class="link">
+  <path id="height" d="M210 100H930 M50 340H1090"/>
+  <path id="width" d="M390 340V500 M550 100V500 M630 340V500"/>
+  <path id="depth" d="M630 500H850V340 M630 740H1090V340"/>
+  <path id="miter" d="M804 454L1134 784" stroke="#344e65" stroke-width="1.7"/>
+  <path d="M850 500H920 M881 500A31 31 0 0 1 871.92 521.92"/>
+</g>
+<text x="889" y="530" font-size="17">45°</text>
+<g class="route">
+  <path id="transfer-c1" d="M630 580H930V100"/>
+  <path d="M724 580H778" marker-end="url(#tip)"/><path d="M930 457V400" marker-end="url(#tip)"/>
+</g>
+<g fill="#b34b16"><circle cx="930" cy="580" r="5"/><text x="773" y="608" text-anchor="middle">Глубина точки C₁</text></g>
+<g fill="#536a7c"><use href="#p" x="850" y="500"/><use href="#p" x="1090" y="740"/></g>
+<g class="object">
+  <path id="right" d="M50 340L210 100H290V340Z"/>
+  <path id="front" d="M390 340L550 100H630V340Z"/>
+  <path id="left" d="M850 340V100H930L1090 340Z"/>
+  <path id="top" d="M390 500H630V740Z M550 500L630 580"/>
+</g>
+<g>
+  <use href="#p" x="50" y="340"/><use href="#p" x="210" y="100"/><use href="#p" x="290" y="100"/><use href="#p" x="290" y="340"/>
+  <use href="#p" x="390" y="340"/><use href="#p" x="550" y="100"/><use href="#p" x="630" y="100"/><use href="#p" x="630" y="340"/>
+  <use href="#p" x="850" y="340"/><use href="#p" x="850" y="100"/><use href="#p" x="930" y="100" fill="#b34b16"/><use href="#p" x="1090" y="340"/>
+  <use href="#p" x="390" y="500"/><use href="#p" x="550" y="500"/><use href="#p" x="630" y="500"/><use href="#p" x="630" y="580" fill="#b34b16"/><use href="#p" x="630" y="740"/>
+</g>
+<g class="label" text-anchor="middle">
+  <text x="50" y="369">C</text><text x="210" y="85">C₁</text><text x="290" y="85">A₁, B₁</text><text x="290" y="369">A, B</text>
+  <text x="390" y="369">A</text><text x="544" y="85">A₁</text><text x="638" y="85">B₁, C₁</text><text x="630" y="369">B, C</text>
+  <text x="846" y="369">A, B</text><text x="844" y="85">A₁, B₁</text><text x="935" y="85" fill="#b34b16">C₁</text><text x="1090" y="369">C</text>
+  <text x="369" y="506">A</text><text x="534" y="483">A₁</text><text x="655" y="483">B, B₁</text><text x="606" y="603" fill="#b34b16">C₁</text><text x="630" y="768">C</text>
+</g>
+<g class="small" text-anchor="middle">
+  <text x="740" y="90">z = 3</text><text x="740" y="330">z = 0</text>
+  <text x="740" y="491">y = 0</text><text x="740" y="730">y = 3</text>
+</g>
+<!-- Отдельный пространственный вид. Скрыты три ребра, сходящиеся в B. -->
+<g transform="translate(172 645)">
+  <path d="M-117 67.5L0 0L117 67.5 M0 0V-135" stroke="#526a80" fill="none" stroke-width="2" stroke-dasharray="8 6"/>
+  <path class="object" d="M-117 67.5L-39 -112.5L0 -135L39 -112.5L117 67.5Z M-39 -112.5H39"/>
+  <use href="#p"/><use href="#p" x="-117" y="67.5"/><use href="#p" x="117" y="67.5"/><use href="#p" y="-135"/><use href="#p" x="-39" y="-112.5"/><use href="#p" x="39" y="-112.5"/>
+  <text x="-140" y="84">A</text><text x="129" y="84">C</text><text x="11" y="-5">B</text><text x="-70" y="-114">A₁</text><text x="-10" y="-150">B₁</text><text x="50" y="-114">C₁</text>
+</g>
+<g class="small"><path class="object" d="M45 791H97"/><text x="109" y="797">Контур</text><path class="link" d="M245 791H297"/><text x="309" y="797">Линия связи</text><path class="route" d="M510 791H562"/><text x="574" y="797">Перенос C₁ с вида сверху на вид слева</text></g>
+</svg>

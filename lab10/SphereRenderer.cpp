@@ -37,6 +37,7 @@ void DrawLightSphere(CDC& dc, double Radius, CMatrix& PView, CMatrix& PSourceLig
 
     const lab10::Vec3 camera = lab10::SphericalToCartesian(PView(0), PView(1), PView(2));
     const lab10::Vec3 source = lab10::SphericalToCartesian(PSourceLight(0), PSourceLight(1), PSourceLight(2));
+    // Положение камеры нужно для блика, а общее направление – для видимости.
     const lab10::Vec3 camera_direction = lab10::SphericalToCartesian(1.0, PView(1), PView(2));
     const lab10::ColorRGB source_color{GetRValue(Color), GetGValue(Color), GetBValue(Color)};
     const int smaller_window_side = (std::min)(RW.Width(), RW.Height());
@@ -46,7 +47,9 @@ void DrawLightSphere(CDC& dc, double Radius, CMatrix& PView, CMatrix& PSourceLig
     }
     const double center_x = (RW.left + RW.right) * 0.5;
     const double center_y = (RW.top + RW.bottom) * 0.5;
-    const std::vector<lab10::SphereSample> samples = lab10::SampleSphere(Radius, 2.0, 2.0);
+    // Плотность сетки: чем меньше шаг в градусах, тем больше точек на сфере.
+    constexpr double step_degrees = 0.5;
+    const auto samples = lab10::SampleSphere(Radius, step_degrees, step_degrees);
     std::vector<ScreenSample> visible;
     visible.reserve(samples.size() / 2);
     for (const lab10::SphereSample& sample : samples) {
@@ -63,11 +66,14 @@ void DrawLightSphere(CDC& dc, double Radius, CMatrix& PView, CMatrix& PSourceLig
                                                      0.8, 0.8, 24.0);
         visible.push_back({x, y, dot(sample.position, camera_direction), shaded});
     }
+    // Если точки перекрываются на экране, ближняя должна быть нарисована последней.
     std::stable_sort(visible.begin(), visible.end(), [](const ScreenSample& a, const ScreenSample& b) {
         return a.depth < b.depth;
     });
 
-    constexpr int dot_radius = 2;
+    // Покрываем половину диагонали ячейки с запасом на округление до пикселя.
+    const double spacing_px = pixel_radius * Radius * step_degrees * std::acos(-1.0) / 180.0;
+    const int dot_radius = static_cast<int>(std::ceil((spacing_px + 1.0) / std::sqrt(2.0)));
     for (const ScreenSample& sample : visible) {
         const COLORREF color = RGB(sample.color.r, sample.color.g, sample.color.b);
         for (int dy = -dot_radius; dy <= dot_radius; ++dy) {

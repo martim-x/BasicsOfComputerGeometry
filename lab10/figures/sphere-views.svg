@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 298" font-family="Arial, sans-serif"><title>Проекции одной точки сферы радиуса 2</title><rect width="840" height="298" rx="12" fill="#ffffff"/>
+<text x="144" y="28" font-size="20" fill="#183554" text-anchor="middle">H · Сверху · XY</text>
+<circle cx="144" cy="158" r="90" fill="#e2effd" stroke="#1659ba" stroke-width="2"/>
+<path d="M134.00 158.00 L254.00 158.00" stroke="#678099" stroke-width="3"/>
+<polyline points="242.95,162.67 242.95,153.33 254.00,158.00" fill="#678099" stroke="#678099" stroke-width="2"/>
+<path d="M144.00 170.00 L144.00 46.00" stroke="#678099" stroke-width="3"/>
+<polyline points="148.67,57.05 139.33,57.05 144.00,46.00" fill="#678099" stroke="#678099" stroke-width="2"/>
+<text x="268" y="164" font-size="19" fill="#183554" text-anchor="middle">X</text>
+<text x="131" y="51" font-size="19" fill="#183554" text-anchor="middle">Y</text>
+<path d="M54.00 158.00 L144.00 158.00" stroke="#678099" stroke-width="2"/>
+<path d="M144.00 158.00 L144.00 248.00" stroke="#678099" stroke-width="2"/>
+<path d="M144.00 158.00 L199.89 114.34" stroke="#007869" stroke-width="2"/>
+<path d="M144.00 114.34 L199.89 114.34" stroke="#678099" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M199.89 158.00 L199.89 114.34" stroke="#678099" stroke-width="2" stroke-dasharray="6 5"/>
+<circle cx="199.88648530198506" cy="114.33669231758014" r="4" fill="#b3285e" stroke="none" stroke-width="2"/>
+<text x="230" y="98" font-size="17" fill="#b3285e" text-anchor="middle">P</text>
+<text x="131" y="178" font-size="16" fill="#183554" text-anchor="middle">O</text>
+<text x="144" y="279" font-size="19" fill="#183554" text-anchor="middle">(1,24; 0,97)</text>
+<text x="420" y="28" font-size="20" fill="#183554" text-anchor="middle">V · Спереди · XZ</text>
+<circle cx="420" cy="158" r="90" fill="#e2effd" stroke="#1659ba" stroke-width="2"/>
+<path d="M410.00 158.00 L530.00 158.00" stroke="#678099" stroke-width="3"/>
+<polyline points="518.95,162.67 518.95,153.33 530.00,158.00" fill="#678099" stroke="#678099" stroke-width="2"/>
+<path d="M420.00 170.00 L420.00 46.00" stroke="#678099" stroke-width="3"/>
+<polyline points="424.67,57.05 415.33,57.05 420.00,46.00" fill="#678099" stroke="#678099" stroke-width="2"/>
+<text x="544" y="164" font-size="19" fill="#183554" text-anchor="middle">X</text>
+<text x="407" y="51" font-size="19" fill="#183554" text-anchor="middle">Z</text>
+<path d="M330.00 158.00 L420.00 158.00" stroke="#678099" stroke-width="2"/>
+<path d="M420.00 158.00 L420.00 248.00" stroke="#678099" stroke-width="2"/>
+<path d="M420.00 158.00 L475.89 102.59" stroke="#007869" stroke-width="2"/>
+<path d="M420.00 102.59 L475.89 102.59" stroke="#678099" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M475.89 158.00 L475.89 102.59" stroke="#678099" stroke-width="2" stroke-dasharray="6 5"/>
+<circle cx="475.88648530198503" cy="102.59046722069075" r="4" fill="#b3285e" stroke="none" stroke-width="2"/>
+<text x="496" y="89" font-size="17" fill="#b3285e" text-anchor="middle">P</text>
+<text x="407" y="178" font-size="16" fill="#183554" text-anchor="middle">O</text>
+<text x="420" y="279" font-size="19" fill="#183554" text-anchor="middle">(1,24; 1,23)</text>
+<text x="696" y="28" font-size="20" fill="#183554" text-anchor="middle">W · Слева · YZ</text>
+<circle cx="696" cy="158" r="90" fill="#e2effd" stroke="#1659ba" stroke-width="2"/>
+<path d="M686.00 158.00 L806.00 158.00" stroke="#678099" stroke-width="3"/>
+<polyline points="794.95,162.67 794.95,153.33 806.00,158.00" fill="#678099" stroke="#678099" stroke-width="2"/>
+<path d="M696.00 170.00 L696.00 46.00" stroke="#678099" stroke-width="3"/>
+<polyline points="700.67,57.05 691.33,57.05 696.00,46.00" fill="#678099" stroke="#678099" stroke-width="2"/>
+<text x="820" y="164" font-size="19" fill="#183554" text-anchor="middle">Y</text>
+<text x="683" y="51" font-size="19" fill="#183554" text-anchor="middle">Z</text>
+<path d="M606.00 158.00 L696.00 158.00" stroke="#678099" stroke-width="2"/>
+<path d="M696.00 158.00 L696.00 248.00" stroke="#678099" stroke-width="2"/>
+<path d="M696.00 158.00 L739.66 102.59" stroke="#007869" stroke-width="2"/>
+<path d="M696.00 102.59 L739.66 102.59" stroke="#678099" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M739.66 158.00 L739.66 102.59" stroke="#678099" stroke-width="2" stroke-dasharray="6 5"/>
+<circle cx="739.6633076824198" cy="102.59046722069075" r="4" fill="#b3285e" stroke="none" stroke-width="2"/>
+<text x="772" y="89" font-size="17" fill="#b3285e" text-anchor="middle">P</text>
+<text x="683" y="178" font-size="16" fill="#183554" text-anchor="middle">O</text>
+<text x="696" y="279" font-size="19" fill="#183554" text-anchor="middle">(0,97; 1,23)</text></svg>

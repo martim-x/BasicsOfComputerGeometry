@@ -58,6 +58,8 @@ void validate_control_points(const CMatrix& x, const CMatrix& y)
 lab11::Point evaluate_bezier(const std::vector<lab11::Point>& controls, double t)
 {
     std::vector<lab11::Point> level = controls;
+    // На каждом уровне берём одну и ту же долю t между соседями.
+    // Из каждой пары получается точка, поэтому ряд укорачивается на одну.
     for (std::size_t remaining = level.size() - 1; remaining > 0; --remaining) {
         for (std::size_t i = 0; i < remaining; ++i) {
             level[i].x += t * (level[i + 1].x - level[i].x);
@@ -93,8 +95,10 @@ double Lagr(CMatrix& X, CMatrix& Y, double x)
     }
 
     double result = 0.0;
+    // Для узла i считаем вес: в своём узле он равен 1, в остальных 0.
     for (int i = 0; i < count; ++i) {
         double basis = 1.0;
+        // Пропускаем сам узел i, иначе знаменатель окажется нулевым.
         for (int j = 0; j < count; ++j) {
             if (i != j) {
                 basis *= (x - X(j)) / (X(i) - X(j));
@@ -139,6 +143,7 @@ std::vector<lab11::Point> lab11::AssignmentLagrangeCurve(const std::vector<Point
         }
         curve.push_back({x, Lagr(x_nodes, y_nodes, x)});
     }
+    // Шаг 0,2 не попадает точно в π, поэтому добавляем правый конец отдельно.
     curve.push_back({right, Lagr(x_nodes, y_nodes, right)});
     return curve;
 }
@@ -166,6 +171,7 @@ std::vector<lab11::Point> lab11::BezierPoints(const std::vector<Point>& control_
     }
     std::vector<Point> curve;
     curve.reserve(static_cast<std::size_t>(segments) + 1);
+    // Включаем t = 0 и t = 1: для M отрезков нужна M + 1 точка.
     for (int i = 0; i <= segments; ++i) {
         const double t = static_cast<double>(i) / static_cast<double>(segments);
         curve.push_back(evaluate_bezier(control_points, t));

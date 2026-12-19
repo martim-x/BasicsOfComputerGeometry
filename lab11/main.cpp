@@ -93,6 +93,7 @@ protected:
     afx_msg void OnLagrange()
     {
         try {
+            // Узлы показываем точками, а значения полинома между ними – линией.
             const std::vector<lab11::Point> nodes = lab11::AssignmentLagrangeNodes();
             const std::vector<lab11::Point> curve = lab11::AssignmentLagrangeCurve(nodes);
 
@@ -115,6 +116,7 @@ protected:
 
     afx_msg void OnBezier()
     {
+        // Для каждой кривой сохраняем отдельно опорную ломаную и результат построения.
         const auto quadratic_controls = lab11::AssignmentQuadraticControls();
         const auto cubic_controls = lab11::AssignmentCubicControls();
         const std::vector<lab11::Point> quadratic_curve = sample_bezier(quadratic_controls);
